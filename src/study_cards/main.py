@@ -29,8 +29,8 @@ async def health() -> dict[str, str]:
 
 
 @app.post("/api/v1/decks", response_model=DeckOut, status_code=201)
-async def generate_deck(payload: DeckCreate, session: SessionDep):
-    generator = build_generator(get_settings())
+async def generate_deck(payload: DeckCreate, session: SessionDep, settings: SettingsDep):
+    generator = build_generator(settings)
     return await create_deck(
         session,
         generator,

@@ -2,6 +2,8 @@
 
 FastAPI service that turns study material into editable flashcard decks and schedules reviews with the SM-2 algorithm. It is a clean rebuild of a collaborative university prototype: the original repository proved the idea, while this version replaces committed keys, stored user uploads and tightly coupled GPT calls with a small, testable architecture.
 
+The current API is intentionally single-user: it has no authentication or tenant ownership checks and should not be exposed as a public service without them.
+
 ## What changed
 
 - uploaded PDF and DOCX files are parsed in memory and are never written to disk;
@@ -48,5 +50,7 @@ python -m pip install -e ".[dev]"
 pytest
 ruff check .
 ```
+
+SQLite tables are bootstrapped on startup for the local demo. A long-lived deployment should replace that convenience path with versioned database migrations.
 
 The project does not contain the old database dump, uploaded documents, RSA keys or API credentials. The original contributor history remains in the academic prototype; this repository presents the later clean-room rebuild by Alim Narmamatov and describes its origin explicitly.
