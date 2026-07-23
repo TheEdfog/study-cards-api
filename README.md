@@ -16,24 +16,7 @@ FastAPI-сервис преобразует учебные материалы в
 
 ## Архитектура
 
-```mermaid
-sequenceDiagram
-    actor User as Пользователь
-    participant API as FastAPI
-    participant Service as Сервисы карточек
-    participant DB as SQLite
-
-    User->>API: Текст, PDF или DOCX
-    API->>Service: Извлечь текст и создать карточки
-    Service->>Service: Эвристика или OpenAI adapter
-    Service->>DB: Сохранить набор и карточки
-    API-->>User: Готовый набор
-
-    User->>API: Оценка ответа 0..5
-    API->>Service: Пересчитать интервал SM-2
-    Service->>DB: Обновить прогресс
-    API-->>User: Дата следующего повторения
-```
+![Архитектура сервиса учебных карточек](docs/architecture.svg)
 
 ## Локальный запуск
 
