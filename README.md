@@ -14,6 +14,23 @@ FastAPI-сервис преобразует учебные материалы в
 - алгоритм интервального повторения изолирован от HTTP- и persistence-слоёв;
 - настройки передаются через переменные окружения, для локального запуска не нужны закрытые ключи.
 
+## Архитектура
+
+```mermaid
+flowchart LR
+    client["Клиент"] --> api["FastAPI"]
+    api --> parser["Разбор текста,<br/>PDF или DOCX"]
+    parser --> generator{"Провайдер генерации"}
+    generator --> heuristic["Офлайн-эвристика"]
+    generator --> openai["OpenAI adapter"]
+    heuristic --> decks["Наборы и карточки"]
+    openai --> decks
+    decks --> db[("SQLite")]
+    client --> review["Оценка ответа 0..5"]
+    review --> sm2["Планировщик SM-2"]
+    sm2 --> db
+```
+
 ## Локальный запуск
 
 ```bash
