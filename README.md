@@ -17,7 +17,7 @@ FastAPI-сервис преобразует учебные материалы в
 ## Архитектура
 
 ```mermaid
-flowchart LR
+flowchart TD
     client["Клиент"] --> api["FastAPI"]
     api --> parser["Разбор текста,<br/>PDF или DOCX"]
     parser --> generator{"Провайдер генерации"}
