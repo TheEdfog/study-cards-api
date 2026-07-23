@@ -17,18 +17,22 @@ FastAPI-сервис преобразует учебные материалы в
 ## Архитектура
 
 ```mermaid
-flowchart TD
-    client["Клиент"] --> api["FastAPI"]
-    api --> parser["Разбор текста,<br/>PDF или DOCX"]
-    parser --> generator{"Провайдер генерации"}
-    generator --> heuristic["Офлайн-эвристика"]
-    generator --> openai["OpenAI adapter"]
-    heuristic --> decks["Наборы и карточки"]
-    openai --> decks
-    decks --> db[("SQLite")]
-    client --> review["Оценка ответа 0..5"]
-    review --> sm2["Планировщик SM-2"]
-    sm2 --> db
+sequenceDiagram
+    actor User as Пользователь
+    participant API as FastAPI
+    participant Service as Сервисы карточек
+    participant DB as SQLite
+
+    User->>API: Текст, PDF или DOCX
+    API->>Service: Извлечь текст и создать карточки
+    Service->>Service: Эвристика или OpenAI adapter
+    Service->>DB: Сохранить набор и карточки
+    API-->>User: Готовый набор
+
+    User->>API: Оценка ответа 0..5
+    API->>Service: Пересчитать интервал SM-2
+    Service->>DB: Обновить прогресс
+    API-->>User: Дата следующего повторения
 ```
 
 ## Локальный запуск
