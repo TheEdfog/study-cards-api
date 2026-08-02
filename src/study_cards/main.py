@@ -1,15 +1,15 @@
 from contextlib import asynccontextmanager
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, Query, UploadFile
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from study_cards.config import Settings, get_settings
 from study_cards.database import create_tables, get_session
 from study_cards.files import extract_upload
 from study_cards.generation import build_generator
-from study_cards.schemas import DeckCreate, DeckOut, ProgressOut, ReviewRequest
-from study_cards.service import create_deck, get_deck, review_card
+from study_cards.schemas import DeckCreate, DeckOut, DueCardOut, ProgressOut, ReviewRequest
+from study_cards.service import create_deck, get_deck, list_due_cards, review_card
 
 
 @asynccontextmanager
@@ -64,6 +64,17 @@ async def read_deck(deck_id: int, session: SessionDep):
     if deck is None:
         raise HTTPException(status_code=404, detail="Deck not found")
     return deck
+
+
+@app.get("/api/v1/decks/{deck_id}/due-cards", response_model=list[DueCardOut])
+async def read_due_cards(
+    deck_id: int,
+    session: SessionDep,
+    limit: Annotated[int, Query(ge=1, le=100)] = 20,
+):
+    if await get_deck(session, deck_id) is None:
+        raise HTTPException(status_code=404, detail="Deck not found")
+    return await list_due_cards(session, deck_id, limit=limit)
 
 
 @app.post("/api/v1/cards/{card_id}/review", response_model=ProgressOut)

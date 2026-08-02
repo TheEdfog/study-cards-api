@@ -43,3 +43,8 @@ class ProgressOut(BaseModel):
     interval_days: int
     easiness: float
     due_at: datetime
+
+
+class DueCardOut(CardOut):
+    deck_id: int
+    progress: ProgressOut | None

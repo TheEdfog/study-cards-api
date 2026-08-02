@@ -42,6 +42,7 @@ curl -X POST http://localhost:8000/api/v1/decks \
 - `POST /api/v1/decks` создаёт набор из обычного текста.
 - `POST /api/v1/decks/from-file` создаёт набор из PDF или DOCX размером до 5 МБ.
 - `GET /api/v1/decks/{deck_id}` возвращает набор и его карточки.
+- `GET /api/v1/decks/{deck_id}/due-cards` возвращает карточки, которые уже пора повторять.
 - `POST /api/v1/cards/{card_id}/review` принимает оценку `0..5` и пересчитывает расписание повторений.
 - `GET /health` используется для проверки готовности сервиса.
 
